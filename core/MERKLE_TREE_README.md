@@ -174,12 +174,12 @@ println!("{}", tree.to_ascii_art());
 
 ## CLI Merkle Tree Commands
 
-The `sky-moon-scope-core` binary includes built-in CLI commands to construct, verify, and visualize Merkle trees directly from the terminal without writing Rust code.
+The `matty-b-core` binary includes built-in CLI commands to construct, verify, and visualize Merkle trees directly from the terminal without writing Rust code.
 
 ### 1. Visualize Tree as ASCII Art (`merkle visualize`)
 
 ```bash
-cargo run -p sky-moon-scope-core -- merkle visualize leaf1 leaf2 leaf3 leaf4
+cargo run -p matty-b-core -- merkle visualize leaf1 leaf2 leaf3 leaf4
 ```
 
 Example output:
@@ -212,23 +212,23 @@ Level 0 [Leaves]   : [0: "leaf1" (e3..a1)] [1: "leaf2" (8c..24)] [2: "leaf3" (7c
 
 Build and visualize a Merkle tree from a newline-delimited file of leaf values:
 ```bash
-cargo run -p sky-moon-scope-core -- merkle visualize-file leaves.txt
+cargo run -p matty-b-core -- merkle visualize-file leaves.txt
 ```
 
 ### 3. Build Tree and Print Root (`merkle build` / `merkle build-file`)
 
 ```bash
 # Direct arguments
-cargo run -p sky-moon-scope-core -- merkle build leaf1 leaf2 leaf3
+cargo run -p matty-b-core -- merkle build leaf1 leaf2 leaf3
 
 # From a newline-delimited file
-cargo run -p sky-moon-scope-core -- merkle build-file leaves.txt
+cargo run -p matty-b-core -- merkle build-file leaves.txt
 ```
 
 ### 4. Generate Proof (`merkle proof`)
 
 ```bash
-cargo run -p sky-moon-scope-core -- merkle proof 0 leaf1 leaf2 leaf3
+cargo run -p matty-b-core -- merkle proof 0 leaf1 leaf2 leaf3
 ```
 
 ---

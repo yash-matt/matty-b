@@ -83,14 +83,14 @@ error error_type="internal-server-error" status=500 error_message="RpcRequestFai
 
 ### Enable Full Logging (Development)
 ```bash
-RUST_LOG=debug cargo run -p sky-moon-scope-core
+RUST_LOG=debug cargo run -p matty-b-core
 ```
 
 ### Production (Default)
 ```bash
-RUST_LOG=error cargo run -p sky-moon-scope-core
+RUST_LOG=error cargo run -p matty-b-core
 # OR
-cargo run -p sky-moon-scope-core  # Defaults to info level
+cargo run -p matty-b-core  # Defaults to info level
 ```
 
 The error sanitization middleware is always active; `RUST_LOG` only controls what gets logged server-side.

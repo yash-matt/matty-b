@@ -53,7 +53,7 @@ Create a new shareable link
 ```json
 {
   "share_id": "abc123xyz789",
-  "share_url": "https://skymoonscope.app/share/abc123xyz789",
+  "share_url": "https://matty-b.app/share/abc123xyz789",
   "expires_at": "2026-11-17T23:07:06.899Z"
 }
 ```
@@ -256,7 +256,7 @@ const response = await ShareApi.createShare(
 );
 
 console.log('Share URL:', response.share_url);
-// Output: Share URL: https://skymoonscope.app/share/abc123xyz789
+// Output: Share URL: https://matty-b.app/share/abc123xyz789
 ```
 
 ### Retrieving a Shared Result (Frontend)

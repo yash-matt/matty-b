@@ -2,7 +2,7 @@
 WEBHOOK SIGNING SECRET VALIDATION FIX - COMPLETION SUMMARY
 ================================================================================
 
-PROJECT: SkyMoonScope
+PROJECT: MattyB
 COMPONENT: Webhook Subscriptions (core/src/webhooks.rs)
 VULNERABILITY: Input validation bypass in JSON deserialization
 STATUS: ✅ COMPLETE AND READY FOR PRODUCTION

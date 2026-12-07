@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains a complete implementation of panic logging and alarming for the SkyMoonScope middleware layer. When handlers panic, the system now logs the panic payload, captures backtraces, and emits SysAlarm events for operational visibility.
+This directory contains a complete implementation of panic logging and alarming for the MattyB middleware layer. When handlers panic, the system now logs the panic payload, captures backtraces, and emits SysAlarm events for operational visibility.
 
 ## Files in This Implementation
 

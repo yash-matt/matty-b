@@ -95,7 +95,7 @@ Adding a command means appending one object to `BASE_COMMANDS`.
 When the query is empty the overlay shows the **Recently visited** section
 instead of a blank list. Every time the user selects a command it is pushed to
 the top of a LocalStorage-backed history list (key
-`sky-moon-scope:search-history`, capped at 8 entries). The list deduplicates by
+`matty-b:search-history`, capped at 8 entries). The list deduplicates by
 command `id` so revisiting a panel simply bubbles it to the top rather than
 creating a duplicate entry.
 

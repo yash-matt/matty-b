@@ -100,7 +100,7 @@ fn challenge_is_domain_separated_and_statement_bound() {
 
     // Matches the documented transcript exactly.
     let mut preimage = std::vec::Vec::new();
-    preimage.extend_from_slice(b"skymoonscope-zk");
+    preimage.extend_from_slice(b"matty-b-zk");
     preimage.extend_from_slice(b"statement-proof-v1");
     preimage.extend_from_slice(&vk_hash.to_array());
     preimage.extend_from_slice(&input_hash.to_array());

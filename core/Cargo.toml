@@ -1,11 +1,11 @@
 [package]
-name = "sky-moon-scope-core"
+name = "matty-b-core"
 version = "0.1.0"
 edition = "2021"
 
 
 [lib]
-name = "sky_moon_scope_core"
+name = "matty_b_core"
 path = "src/lib.rs"
 crate-type = ["rlib"]
 

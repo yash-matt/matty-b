@@ -22,7 +22,7 @@
 //! artifact (command above, or point `HELLO_SOROBAN_WASM` at it) to exercise
 //! the real path.
 
-use sky_moon_scope_core::simulation_service::{SimulationMetric, SimulationService};
+use matty_b_core::simulation_service::{SimulationMetric, SimulationService};
 
 use sha2::{Digest, Sha256};
 use soroban_sdk::{symbol_short, Env, IntoVal, Symbol, Val, Vec};
@@ -49,7 +49,7 @@ impl TempDb {
             .duration_since(UNIX_EPOCH)
             .expect("system clock should be after the unix epoch")
             .as_nanos();
-        let path = std::env::temp_dir().join(format!("sky_moon_scope_{test_name}_{nanos}.db"));
+        let path = std::env::temp_dir().join(format!("matty_b_{test_name}_{nanos}.db"));
         Self(path)
     }
 

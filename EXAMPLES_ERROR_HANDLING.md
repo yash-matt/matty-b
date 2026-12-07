@@ -157,7 +157,7 @@ match simulation_result {
    ```bash
    SOROBAN_RPC_URL="http://invalid.local:8000" \
    RUST_LOG=error \
-   cargo run -p sky-moon-scope-core
+   cargo run -p matty-b-core
    
    # Then call any endpoint that requires RPC
    curl -X POST http://localhost:8080/analyze \
@@ -264,7 +264,7 @@ metrics.record(
 ### Information Not Exposed to Clients
 
 - ❌ Stack traces
-- ❌ File paths (`/workspaces/skymoonscope/core/src/...`)
+- ❌ File paths (`/workspaces/matty-b/core/src/...`)
 - ❌ Module/type names (`reqwest::error::Error`)
 - ❌ System configurations (hostnames, ports)
 - ❌ Database details

@@ -27,7 +27,7 @@ use utoipa::ToSchema;
 
 const CHALLENGE_EXPIRY_SECS: u64 = 300;
 const JWT_EXPIRY_SECS: u64 = 86400;
-const WEB_AUTH_DOMAIN: &str = "sky-moon-scope";
+const WEB_AUTH_DOMAIN: &str = "matty-b";
 /// Conservative upper bound on Soroban XDR blob size accepted/emitted by the
 /// SEP-10 challenge flow. Prevents unbounded heap allocation from crafted input.
 const MAX_XDR_BYTES: usize = 4096;

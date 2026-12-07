@@ -1,9 +1,9 @@
 use clap::Parser;
 use sha2::{Digest, Sha256};
-use sky_moon_scope_core::profiling_export::{
+use matty_b_core::profiling_export::{
     export_profiling_results, resolve_export_format, ExportFormat,
 };
-use sky_moon_scope_core::simulation::profile_contract_with_flamegraph;
+use matty_b_core::simulation::profile_contract_with_flamegraph;
 use std::error::Error;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -175,7 +175,7 @@ fn content_changed(previous_hash: &[u8; 32], current_hash: &[u8; 32]) -> bool {
 mod tests {
     use super::{content_changed, content_hash, run_profile, run_profile_with_export, Args};
     use clap::Parser;
-    use sky_moon_scope_core::profiling_export::ExportFormat;
+    use matty_b_core::profiling_export::ExportFormat;
     use std::path::{Path, PathBuf};
 
     #[test]

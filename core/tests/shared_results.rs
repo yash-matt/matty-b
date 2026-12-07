@@ -83,11 +83,11 @@ mod tests {
 
     #[test]
     fn test_share_url_construction() {
-        let base_url = "https://skymoonscope.app";
+        let base_url = "https://matty-b.app";
         let share_id = "abc123xyz789";
         let share_url = format!("{}/share/{}", base_url, share_id);
         
-        assert_eq!(share_url, "https://skymoonscope.app/share/abc123xyz789");
+        assert_eq!(share_url, "https://matty-b.app/share/abc123xyz789");
     }
 
     #[test]

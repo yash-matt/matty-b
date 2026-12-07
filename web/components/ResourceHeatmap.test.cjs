@@ -410,7 +410,7 @@ describe('Heatmap export – PNG trigger (DOM stub)', () => {
     function simulateExportPng() {
       const a = document.createElement('a');
       a.href     = 'data:image/png;base64,FAKE';
-      a.download = 'skymoonscope-heatmap.png';
+      a.download = 'matty-b-heatmap.png';
       a.click();
     }
 
@@ -450,7 +450,7 @@ describe('Heatmap export – PNG trigger (DOM stub)', () => {
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
       a.href     = url;
-      a.download = 'skymoonscope-heatmap.svg';
+      a.download = 'matty-b-heatmap.svg';
       a.click();
       URL.revokeObjectURL(url);
     }

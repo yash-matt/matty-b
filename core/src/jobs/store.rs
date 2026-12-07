@@ -191,7 +191,7 @@ impl JobQueue {
                 JobError::ProcessingFailed(format!("Failed to get Redis connection: {}", e))
             })?;
 
-        conn.lpush::<_, _, ()>("sky-moon-scope:jobs:queue", id.0.to_string())
+        conn.lpush::<_, _, ()>("matty-b:jobs:queue", id.0.to_string())
             .await
             .map_err(|e| JobError::ProcessingFailed(format!("Redis LPUSH failed: {}", e)))?;
 
@@ -436,7 +436,7 @@ impl JobQueue {
             })?;
 
         let depth: i64 = conn
-            .llen("sky-moon-scope:jobs:queue")
+            .llen("matty-b:jobs:queue")
             .await
             .map_err(|e| JobError::ProcessingFailed(format!("Redis LLEN failed: {}", e)))?;
 

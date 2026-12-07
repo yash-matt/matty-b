@@ -60,19 +60,19 @@ Documentation (NEW)
 ### Test Execution
 ```bash
 # Run all tests
-cargo test -p sky-moon-scope-core merkle_tree
+cargo test -p matty-b-core merkle_tree
 
 # Run with output
-cargo test -p sky-moon-scope-core merkle_tree -- --nocapture
+cargo test -p matty-b-core merkle_tree -- --nocapture
 
 # Run benchmarks
-cargo bench -p sky-moon-scope-core
+cargo bench -p matty-b-core
 
 # Check code style
-cargo fmt -p sky-moon-scope-core --check
+cargo fmt -p matty-b-core --check
 
 # Lint
-cargo clippy -p sky-moon-scope-core
+cargo clippy -p matty-b-core
 ```
 
 ## Verification Checklist

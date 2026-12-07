@@ -7,8 +7,8 @@ This document outlines the design for shareable link generation for profiling re
 
 ### 1. URL Structure
 - **Share ID Format**: URL-friendly short IDs using `nanoid` (12-16 characters)
-- **URL Pattern**: `https://skymoonscope.app/share/:shareId`
-- **Example**: `https://skymoonscope.app/share/abc123xyz789`
+- **URL Pattern**: `https://matty-b.app/share/:shareId`
+- **Example**: `https://matty-b.app/share/abc123xyz789`
 
 ### 2. Backend Storage
 - **Primary**: SQLite database (existing database in `/core`)
@@ -45,7 +45,7 @@ shared_results {
   ```json
   {
     "share_id": "abc123xyz789",
-    "share_url": "https://skymoonscope.app/share/abc123xyz789",
+    "share_url": "https://matty-b.app/share/abc123xyz789",
     "expires_at": "2026-11-17T23:07:06.899Z"
   }
   ```

@@ -19,13 +19,13 @@ jobs:
           - name: linux-x86_64
             runner: ubuntu-latest
             target: x86_64-unknown-linux-gnu
-            archive: sky-moon-scope-core-linux-x86_64.tar.gz
-            binary: sky-moon-scope-core
+            archive: matty-b-core-linux-x86_64.tar.gz
+            binary: matty-b-core
           - name: macos-arm64
             runner: macos-14
             target: aarch64-apple-darwin
-            archive: sky-moon-scope-core-macos-arm64.tar.gz
-            binary: sky-moon-scope-core
+            archive: matty-b-core-macos-arm64.tar.gz
+            binary: matty-b-core
 
     steps:
       - name: Checkout
@@ -37,7 +37,7 @@ jobs:
           targets: ${{ matrix.target }}
 
       - name: Build release binary
-        run: cargo build --locked --release --target ${{ matrix.target }} -p sky-moon-scope-core
+        run: cargo build --locked --release --target ${{ matrix.target }} -p matty-b-core
 
       - name: Package binary
         shell: bash

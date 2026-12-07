@@ -8,7 +8,7 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use sky_moon_scope_core::merkle_tree::MerkleTree;
+use matty_b_core::merkle_tree::MerkleTree;
 
 fuzz_target!(|data: &[u8]| {
     // Interpret the input as a sequence of hex strings separated by 0x00.

@@ -128,7 +128,7 @@ export const NutritionLabel: React.FC<NutritionLabelProps> = ({
       const dataUrl = canvas.toDataURL('image/png');
       const link = document.createElement('a');
       link.href = dataUrl;
-      link.download = `sky-moon-scope-nutrition-${functionName || 'transaction'}-${Date.now()}.png`;
+      link.download = `matty-b-nutrition-${functionName || 'transaction'}-${Date.now()}.png`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -156,7 +156,7 @@ export const NutritionLabel: React.FC<NutritionLabelProps> = ({
         costStroops: cost_stroops,
         generatedAt: new Date().toISOString(),
       });
-      const filename = `sky-moon-scope-nutrition-${functionName || 'transaction'}-${Date.now()}.pdf`;
+      const filename = `matty-b-nutrition-${functionName || 'transaction'}-${Date.now()}.pdf`;
       downloadPdf(bytes, filename);
     } catch (error) {
       console.error('Nutrition label PDF export failed:', error);

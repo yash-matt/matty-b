@@ -7,7 +7,7 @@
 // exercises the exact file the browser loads.
 //
 // Fix applied here: importScripts in the sandbox now actually runs
-// wasmValidation.js so that self.SkyMoonScopeWasmValidation is populated,
+// wasmValidation.js so that self.MattyBWasmValidation is populated,
 // matching the real browser worker boot sequence. The old test stub used the
 // wrong global name (SoroscopeWasmValidation) and a no-op importScripts, so
 // every test was crashing with a TypeError before onmessage was registered.
@@ -28,7 +28,7 @@ const VALIDATION_PATH = path.join(__dirname, '..', 'public', 'wasm', 'wasmValida
  *
  * importScripts is implemented to actually run wasmValidation.js in the same
  * VM context, exactly as the browser would. This is the critical fix: the old
- * stub was a no-op, leaving self.SkyMoonScopeWasmValidation undefined, which
+ * stub was a no-op, leaving self.MattyBWasmValidation undefined, which
  * caused the worker to throw a TypeError at top-level before onmessage was
  * ever registered.
  */
@@ -38,7 +38,7 @@ function bootWorker() {
     postMessage: (message) => posted.push(message),
     importScripts: (...urls) => {
       // Run each requested script in the same VM context, exactly as a real
-      // Web Worker would. This populates self.SkyMoonScopeWasmValidation.
+      // Web Worker would. This populates self.MattyBWasmValidation.
       for (const url of urls) {
         // Map the worker-relative URL to a filesystem path.
         // '/wasm/wasmValidation.js' → public/wasm/wasmValidation.js
@@ -201,7 +201,7 @@ test('worker: replies on the same job id it was given', () => {
 
 test('worker (regression #409): does not crash on a module with a name custom section', () => {
   // A module with a 'name' custom section (id=0) is what Soroban debug builds
-  // emit. Before the fix, the top-level destructure of SkyMoonScopeWasmValidation
+  // emit. Before the fix, the top-level destructure of MattyBWasmValidation
   // would throw before onmessage was registered, silently killing the worker.
   const worker = bootWorker();
   const module = moduleWithNameSection(['transfer', 'balance']);
@@ -291,14 +291,14 @@ test('worker (regression #409): importScripts failure returns error reply not a 
   const posted = [];
   const sandbox = {
     postMessage: (msg) => posted.push(msg),
-    // importScripts is a no-op here — SkyMoonScopeWasmValidation is never set.
+    // importScripts is a no-op here — MattyBWasmValidation is never set.
     importScripts: () => {},
   };
   sandbox.self = sandbox;
 
   const source = fs.readFileSync(WORKER_PATH, 'utf8');
   vm.createContext(sandbox);
-  // This must NOT throw even though SkyMoonScopeWasmValidation won't be set.
+  // This must NOT throw even though MattyBWasmValidation won't be set.
   assert.doesNotThrow(
     () => vm.runInContext(source, sandbox, { filename: 'wasmWorker.js' }),
     'worker script must not throw at boot even if importScripts is a no-op',

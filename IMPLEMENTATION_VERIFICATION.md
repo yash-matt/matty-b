@@ -159,21 +159,21 @@ Request 3: Contract A, Function X, Args [1,2], Testnet
 
 ### Unit Tests
 ```bash
-cd /workspaces/skymoonscope/core
+cd /workspaces/matty-b/core
 cargo test --lib cache:: tests
 ```
 Expected: 5 tests pass (4 new + 1 existing)
 
 ### Integration Tests
 ```bash
-cd /workspaces/skymoonscope/core
+cd /workspaces/matty-b/core
 cargo test --lib main::
 ```
 Expected: All existing tests pass
 
 ### Build Verification
 ```bash
-cd /workspaces/skymoonscope/core
+cd /workspaces/matty-b/core
 cargo build --release
 cargo clippy --all-targets
 cargo fmt --check
@@ -193,7 +193,7 @@ cargo fmt --check
 
 ### Monitoring
 - Cache hit rate improves with network isolation
-- Response header `x-sky-moon-scope-cache` shows HIT/MISS status
+- Response header `x-matty-b-cache` shows HIT/MISS status
 - Metrics remain compatible with existing Prometheus integration
 
 ## Documentation

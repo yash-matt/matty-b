@@ -152,7 +152,7 @@ export RUST_BACKTRACE=1
   "message": "Handler panic caught: attempt to divide by zero",
   "panic_message": "attempt to divide by zero",
   "backtrace": "#0  0x0000555555555555 in panicking ...",
-  "target": "sky_moon_scope_core::error_middleware"
+  "target": "matty_b_core::error_middleware"
 }
 ```
 

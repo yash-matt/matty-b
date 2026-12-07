@@ -181,7 +181,7 @@ impl ShareService {
     /// Create a new `ShareService`.
     ///
     /// `public_base_url` should be the web dashboard origin, e.g.
-    /// `https://app.skymoonscope.dev`. It is used to build the `share_url`
+    /// `https://app.matty-b.dev`. It is used to build the `share_url`
     /// returned in [`CreateShareResponse`].
     ///
     /// `redis_url` should be a valid Redis connection string, e.g.
@@ -600,7 +600,7 @@ fn extract_client_ip(headers: &HeaderMap) -> String {
 /// ```json
 /// {
 ///   "share_id": "aB3xK9mZ",
-///   "share_url": "https://app.skymoonscope.dev/share/aB3xK9mZ",
+///   "share_url": "https://app.matty-b.dev/share/aB3xK9mZ",
 ///   "expires_at": "2026-10-24T23:09:28Z"
 /// }
 /// ```
@@ -867,7 +867,7 @@ mod tests {
     async fn create_share_returns_valid_response() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
 
         let request = CreateShareRequest {
@@ -885,7 +885,7 @@ mod tests {
         assert!(response.share_url.contains(&response.share_id));
         assert!(response
             .share_url
-            .starts_with("https://app.skymoonscope.dev/share/"));
+            .starts_with("https://app.matty-b.dev/share/"));
         assert!(response.expires_at > Utc::now());
     }
 
@@ -893,7 +893,7 @@ mod tests {
     async fn create_share_respects_expiry_clamp() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
 
         // Request more than MAX_EXPIRY_SECS — should be clamped.
@@ -920,7 +920,7 @@ mod tests {
     async fn get_share_returns_stored_snapshot() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
 
         let snapshot = make_snapshot();
@@ -948,7 +948,7 @@ mod tests {
     async fn get_share_increments_view_count() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
 
         let create_req = CreateShareRequest {
@@ -977,7 +977,7 @@ mod tests {
     async fn get_share_returns_not_found_for_unknown_id() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
 
         let result = service.get_share("abcdefgh").await;
@@ -991,7 +991,7 @@ mod tests {
     async fn get_share_returns_not_found_for_invalid_id_format() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
 
         let result = service.get_share("bad-id!").await;
@@ -1005,7 +1005,7 @@ mod tests {
     async fn get_share_returns_gone_for_expired_share() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool.clone(), "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool.clone(), "https://app.matty-b.dev", &redis_url)
             .expect("create service");
 
         // Insert a share that expired 1 second ago.
@@ -1074,7 +1074,7 @@ mod tests {
     async fn http_create_share_returns_201() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
         let app = build_test_router(service);
 
@@ -1114,7 +1114,7 @@ mod tests {
     async fn http_get_share_returns_200_after_create() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
         let app = build_test_router(service);
 
@@ -1174,7 +1174,7 @@ mod tests {
     async fn http_get_unknown_share_returns_404() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
         let app = build_test_router(service);
 
@@ -1192,7 +1192,7 @@ mod tests {
     async fn http_rate_limit_returns_429_after_exceeding_limit() {
         let pool = test_db().await;
         let redis_url = test_redis_url();
-        let service = ShareService::new(pool, "https://app.skymoonscope.dev", &redis_url)
+        let service = ShareService::new(pool, "https://app.matty-b.dev", &redis_url)
             .expect("create service");
         let app = build_test_router(service);
 

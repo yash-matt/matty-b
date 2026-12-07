@@ -6,7 +6,7 @@
 
 ### Run the Tests
 ```bash
-cd /workspaces/skymoonscope/core
+cd /workspaces/matty-b/core
 
 # Fast, standalone tests (recommended)
 cargo test --test relayer_standalone -- --nocapture
@@ -138,7 +138,7 @@ struct MockContractState {
 ## File Structure
 
 ```
-/workspaces/skymoonscope/
+/workspaces/matty-b/
 ├── core/
 │   ├── tests/
 │   │   ├── relayer_standalone.rs      ✅ Recommended

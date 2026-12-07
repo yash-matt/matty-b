@@ -12,7 +12,7 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
   } else {
-    root.SkyMoonScopeWasmValidation = api;
+    root.MattyBWasmValidation = api;
   }
 })(typeof self !== 'undefined' ? self : globalThis, function () {
 
@@ -501,8 +501,8 @@
               return null;
             }
           })()
-        : typeof SkyMoonScopeSorobanMeta !== 'undefined'
-        ? SkyMoonScopeSorobanMeta
+        : typeof MattyBSorobanMeta !== 'undefined'
+        ? MattyBSorobanMeta
         : null;
     if (sorobanMetaApi && typeof sorobanMetaApi.decodeSorobanMeta === 'function') {
       const decoded = sorobanMetaApi.decodeSorobanMeta(bytes);

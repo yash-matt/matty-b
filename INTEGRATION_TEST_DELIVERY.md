@@ -114,7 +114,7 @@ Comprehensive guide covering:
 
 #### In `core/src/graphql.rs`
 - **Issue:** Type name `Sky Moon ScopeSchema` has spaces (invalid Rust syntax)
-- **Fix:** Renamed to `SkyMoonScopeSchema`
+- **Fix:** Renamed to `MattyBSchema`
 - **Impact:** Code now compiles
 
 #### In `core/src/grpc.rs`
@@ -140,7 +140,7 @@ sudo apt-get install -y protobuf-compiler
 
 ### Running Tests
 ```bash
-cd /workspaces/skymoonscope/core
+cd /workspaces/matty-b/core
 
 # Run standalone tests (recommended - fast, self-contained)
 cargo test --test relayer_standalone -- --nocapture

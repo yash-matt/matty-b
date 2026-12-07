@@ -65,7 +65,7 @@ impl SchedulerExt for JobQueue {
                     Ok(c) => c,
                     Err(_) => return,
                 };
-                let _: Result<(), _> = conn.lpush("sky-moon-scope:jobs:queue", id_str).await;
+                let _: Result<(), _> = conn.lpush("matty-b:jobs:queue", id_str).await;
             })
             .await;
 
@@ -213,7 +213,7 @@ impl JobWorker {
                         break;
                     }
                     _ = tick.tick() => {
-                        let key = format!("sky-moon-scope:workers:{}:heartbeat", worker_id_clone);
+                        let key = format!("matty-b:workers:{}:heartbeat", worker_id_clone);
                         let _: Result<(), _> = conn.set_ex(key, "alive", 30).await;
                     }
                 }
@@ -243,8 +243,8 @@ impl JobWorker {
                     break;
                 }
                 result = conn.brpoplpush(
-                    "sky-moon-scope:jobs:queue",
-                    "sky-moon-scope:jobs:processing",
+                    "matty-b:jobs:queue",
+                    "matty-b:jobs:processing",
                     1.0,
                 ) => result,
             };
@@ -296,7 +296,7 @@ impl JobWorker {
                                 Err(_) => return,
                             };
                         let _: Result<(), _> = conn
-                            .lrem("sky-moon-scope:jobs:processing", 1, id_str_clone)
+                            .lrem("matty-b:jobs:processing", 1, id_str_clone)
                             .await;
                     });
                 }

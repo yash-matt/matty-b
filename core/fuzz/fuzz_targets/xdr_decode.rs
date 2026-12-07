@@ -13,7 +13,7 @@
 use base64::prelude::BASE64_STANDARD as BASE64;
 use base64::Engine;
 use libfuzzer_sys::fuzz_target;
-use sky_moon_scope_core::xdr_decoder::XdrTransactionResultDecoder;
+use matty_b_core::xdr_decoder::XdrTransactionResultDecoder;
 
 fuzz_target!(|data: &[u8]| {
     let (selector, payload) = match data.split_first() {

@@ -54,7 +54,7 @@ ContractEvent {
 ## Files Modified
 
 ```
-/workspaces/skymoonscope/
+/workspaces/matty-b/
 ├── core/src/
 │   ├── ws.rs          (✅ Modified - Added Lagged event handling)
 │   └── grpc.rs        (✅ Modified - Added lagged notification)

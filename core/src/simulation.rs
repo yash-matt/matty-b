@@ -134,7 +134,7 @@ pub struct ProfileResult {
 /// Instruments a WASM binary by injecting per-function instruction counters.
 ///
 /// Strategy: for each exported function `f` at absolute index `abs_idx`, adds a
-/// wrapper `sky_moon_scope_profile_<name>() -> i64` that:
+/// wrapper `matty_b_profile_<name>() -> i64` that:
 ///   1. Resets counter global for `f` to 0
 ///   2. Calls `f` (discarding its return value)
 ///   3. Returns the counter as a soroban I64Small: `(count << 8) | 6`
@@ -262,7 +262,7 @@ impl WasmInstrumenter {
     /// Return the wrapper function name for a given exported function name.
     /// The wrapper calls the original function and returns the counter as I64Small.
     pub fn wrapper_name(fn_name: &str) -> String {
-        format!("sky_moon_scope_profile_{fn_name}")
+        format!("matty_b_profile_{fn_name}")
     }
 
     /// Return the export map (export name → absolute function index).
@@ -521,7 +521,7 @@ impl WasmInstrumenter {
                         })?;
                     // Append N accessor function exports
                     for i in 0..n {
-                        let name = format!("sky_moon_scope_count_{i}");
+                        let name = format!("matty_b_count_{i}");
                         exports.export(&name, ExportKind::Func, total_func_count + i);
                     }
                     module.section(&exports);
@@ -589,7 +589,7 @@ impl WasmInstrumenter {
                         saw_export_section = true;
                         let mut exports = ExportSection::new();
                         for i in 0..n {
-                            let name = format!("sky_moon_scope_count_{i}");
+                            let name = format!("matty_b_count_{i}");
                             exports.export(&name, ExportKind::Func, total_func_count + i);
                         }
                         module.section(&exports);
@@ -727,7 +727,7 @@ impl WasmInstrumenter {
                     if !saw_export_section && n > 0 {
                         let mut exports = ExportSection::new();
                         for i in 0..n {
-                            let name = format!("sky_moon_scope_count_{i}");
+                            let name = format!("matty_b_count_{i}");
                             exports.export(&name, ExportKind::Func, total_func_count + i);
                         }
                         module.section(&exports);
@@ -3495,7 +3495,7 @@ pub fn profile_contract_with_flamegraph(
     }
 
     // ── Invoke via wrapper (instrumented) or original (budget fallback) ───────
-    // The wrapper `sky_moon_scope_count_{i}` calls the original function and returns
+    // The wrapper `matty_b_count_{i}` calls the original function and returns
     // the counter as a soroban I64Small in one invocation, so globals stay alive.
     let (invoke_sym, use_wrapper, resolved_profile_name) = if !use_budget_fallback {
         // Find the defined-function index for the requested function name
@@ -3508,7 +3508,7 @@ pub fn profile_contract_with_flamegraph(
             })
         });
         if let Some(idx) = wrapper_idx {
-            let wrapper_name = format!("sky_moon_scope_count_{idx}");
+            let wrapper_name = format!("matty_b_count_{idx}");
             (
                 Symbol::new(&env, &wrapper_name),
                 true,
@@ -4608,20 +4608,20 @@ mod tests {
         let instr = WasmInstrumenter::new(&wasm).unwrap();
         let instrumented = instr.instrument(&wasm).unwrap();
 
-        // The instrumented binary should export sky_moon_scope_count_0
+        // The instrumented binary should export matty_b_count_0
         use wasmparser::{ExternalKind, Parser, Payload};
         let mut found = false;
         for payload in Parser::new(0).parse_all(&instrumented) {
             if let Ok(Payload::ExportSection(reader)) = payload {
                 for export in reader {
                     let export = export.unwrap();
-                    if export.kind == ExternalKind::Func && export.name == "sky_moon_scope_count_0" {
+                    if export.kind == ExternalKind::Func && export.name == "matty_b_count_0" {
                         found = true;
                     }
                 }
             }
         }
-        assert!(found, "accessor export sky_moon_scope_count_0 not found");
+        assert!(found, "accessor export matty_b_count_0 not found");
     }
 
     /// Build a minimal WASM module that already defines `global_count` mutable
@@ -4735,7 +4735,7 @@ mod tests {
         env.cost_estimate().budget().reset_unlimited();
 
         // The wrapper calls the original function, which reads global 0.
-        let wrapper_sym = Symbol::new(&env, "sky_moon_scope_count_0");
+        let wrapper_sym = Symbol::new(&env, "matty_b_count_0");
         let empty_args: soroban_sdk::Vec<Val> = soroban_sdk::Vec::new(&env);
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             env.invoke_contract::<Val>(&contract_id, &wrapper_sym, empty_args)
@@ -4923,8 +4923,8 @@ mod tests {
         env.mock_all_auths();
         let contract_id = env.register(&*instrumented, ());
 
-        // Call the wrapper sky_moon_scope_count_0 which calls add and returns the counter
-        let wrapper_sym = Symbol::new(&env, "sky_moon_scope_count_0");
+        // Call the wrapper matty_b_count_0 which calls add and returns the counter
+        let wrapper_sym = Symbol::new(&env, "matty_b_count_0");
         let empty_args: soroban_sdk::Vec<Val> = soroban_sdk::Vec::new(&env);
         env.cost_estimate().budget().reset_unlimited();
 

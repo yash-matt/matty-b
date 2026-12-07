@@ -69,7 +69,7 @@ error error_type="internal-server-error" status=500
 
 - ❌ Stack traces
 - ❌ Type names (`SerializationError`, `reqwest::Error`)
-- ❌ File paths (`/workspaces/skymoonscope/...`)
+- ❌ File paths (`/workspaces/matty-b/...`)
 - ❌ Line numbers
 - ❌ Database details
 - ❌ System hostnames
@@ -106,12 +106,12 @@ Use this ID to find matching logs.
 
 ### See Full Errors (Development)
 ```bash
-RUST_LOG=debug cargo run -p sky-moon-scope-core
+RUST_LOG=debug cargo run -p matty-b-core
 ```
 
 ### Production (Default)
 ```bash
-RUST_LOG=error cargo run -p sky-moon-scope-core
+RUST_LOG=error cargo run -p matty-b-core
 ```
 
 **Note:** Error sanitization is always active; `RUST_LOG` only controls logging verbosity.
@@ -161,7 +161,7 @@ curl -X POST http://localhost:8080/analyze \
 ### Check Server Logs
 ```bash
 # Should see full error chain
-tail -f /var/log/sky-moon-scope.log | grep error
+tail -f /var/log/matty-b.log | grep error
 ```
 
 ---
@@ -207,8 +207,8 @@ A: Only for 5xx errors. 4xx errors and API structure unchanged.
 
 ✅ **Implemented and Ready**
 
-- Code: `/workspaces/skymoonscope/core/src/`
-- Docs: `/workspaces/skymoonscope/`
+- Code: `/workspaces/matty-b/core/src/`
+- Docs: `/workspaces/matty-b/`
 - Tests: See `EXAMPLES_ERROR_HANDLING.md`
 
 ---

@@ -82,10 +82,10 @@ No deployment changes required. The middleware is automatically applied to all r
 
 ```bash
 # Production: show only errors
-RUST_LOG=error cargo run -p sky-moon-scope-core
+RUST_LOG=error cargo run -p matty-b-core
 
 # Development: show all details
-RUST_LOG=debug cargo run -p sky-moon-scope-core
+RUST_LOG=debug cargo run -p matty-b-core
 ```
 
 ### Testing

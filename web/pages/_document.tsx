@@ -3,7 +3,7 @@ import { Head, Html, Main, NextScript } from "next/document";
 const themeInitializer = `
 (function() {
   try {
-    var storageKey = "skyMoonScope-theme";
+    var storageKey = "mattyB-theme";
     var defaultTheme = "dark";
     var theme = localStorage.getItem(storageKey) || defaultTheme;
 

@@ -8,7 +8,7 @@
 
 'use strict';
 
-const STORAGE_KEY = 'sky-moon-scope:search-history';
+const STORAGE_KEY = 'matty-b:search-history';
 const MAX_HISTORY = 8;
 
 /**

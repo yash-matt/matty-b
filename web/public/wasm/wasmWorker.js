@@ -20,7 +20,7 @@
  * The caller only sends real work after `pong` comes back, so a worker that
  * cannot boot degrades to main-thread validation instead of failing uploads.
  *
- * Fix #409: the original code placed the SkyMoonScopeWasmValidation destructure
+ * Fix #409: the original code placed the MattyBWasmValidation destructure
  * at the top level, outside onmessage. If importScripts threw or failed (e.g.
  * 404, CSP, network hiccup, or the Node VM sandbox used in tests), the
  * TypeError from destructuring undefined would kill the worker script before
@@ -57,12 +57,12 @@ self.onmessage = (event) => {
   // the top-level importScripts call above does not prevent onmessage from
   // being registered. If the import succeeded, this is a fast property lookup;
   // if it failed, we post an informative error instead of killing the worker.
-  const api = self.SkyMoonScopeWasmValidation;
+  const api = self.MattyBWasmValidation;
   if (!api || typeof api.validateWasmModule !== 'function') {
     self.postMessage({
       id,
       type: 'error',
-      message: 'WASM validation module failed to load (importScripts did not populate SkyMoonScopeWasmValidation)',
+      message: 'WASM validation module failed to load (importScripts did not populate MattyBWasmValidation)',
     });
     return;
   }

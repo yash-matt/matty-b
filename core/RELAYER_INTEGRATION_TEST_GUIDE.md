@@ -130,7 +130,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 sudo apt-get install -y protobuf-compiler
 
 # Navigate to core directory
-cd /workspaces/skymoonscope/core
+cd /workspaces/matty-b/core
 ```
 
 ### Running Standalone Tests (Recommended)

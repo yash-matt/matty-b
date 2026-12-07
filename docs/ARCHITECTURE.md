@@ -1,8 +1,8 @@
-# SkyMoonScope - Monorepo Architecture
+# MattyB - Monorepo Architecture
 
 ## System Overview
 
-SkyMoonScope is a multi-layered decentralized finance platform built on Soroban. The monorepo consists of four primary layers:
+MattyB is a multi-layered decentralized finance platform built on Soroban. The monorepo consists of four primary layers:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -424,7 +424,7 @@ All administrative actions are logged:
 ### Top-Level Organization
 
 ```
-skymoonscope/
+matty-b/
 ├── Cargo.toml                          ◄── Workspace root (contracts only)
 ├── Cargo.lock
 │
@@ -719,14 +719,14 @@ T=11: Frontend updates UI with new balances and rates
 
 2. **Add Dependencies**
    - Add to root `Cargo.toml` workspace members
-   - Import core protocol as dependency: `skymoonscope_core = { path = "../core" }`
+   - Import core protocol as dependency: `matty-b_core = { path = "../core" }`
    - Import emergency_guard if pause control needed
 
 3. **Implement Contract**
    ```rust
    use soroban_sdk::*;
    use emergency_guard::DefaultEmergencyGuard;
-   use skymoonscope_core::*;
+   use matty-b_core::*;
    
    #[contract]
    pub struct MyContract;

@@ -11,7 +11,7 @@
  * Pure and DOM-free so the logic can be unit tested directly under `node --test`.
  */
 
-const ANALYTICS_STORAGE_KEY = 'sky-moon-scope-search-analytics';
+const ANALYTICS_STORAGE_KEY = 'matty-b-search-analytics';
 
 /**
  * Maximum number of distinct query strings or command ids we keep.

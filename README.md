@@ -1,10 +1,10 @@
-🔬 Skymoonscope: Soroban Resource Profiler
+🔬 Matty-B: Soroban Resource Profiler
 License: MIT Stellar Wave
 
-Skymoonscope is a developer tool designed to provide deep visibility into Soroban smart contract resource consumption (CPU, RAM, and Ledger Footprint).
+Matty-B is a developer tool designed to provide deep visibility into Soroban smart contract resource consumption (CPU, RAM, and Ledger Footprint).
 
 🚀 The Vision
-Building on Soroban requires careful resource management. Skymoonscope provides a "Nutrition Label" for your smart contracts, helping you optimize for lower fees and higher performance before you deploy to Mainnet.
+Building on Soroban requires careful resource management. Matty-B provides a "Nutrition Label" for your smart contracts, helping you optimize for lower fees and higher performance before you deploy to Mainnet.
 
 🧱 Monorepo Structure
 /core: Rust-based CLI for simulating and profiling contracts.
@@ -17,11 +17,11 @@ Rust (stable, via rustup)
 Node.js (>= 18) and npm / pnpm / yarn
 Soroban CLI & tooling (recommended) for real-network interaction
 Clone the Repository
-github.com/Esbeevybz/skymoonscope.git
+github.com/Esbeevybz/matty-b.git
 
-cd skymoonscope 
+cd matty-b 
 🧰 Core CLI (/core)
-The core crate is a Rust binary that will power Skymoonscope resource profiling.
+The core crate is a Rust binary that will power Matty-B resource profiling.
 
 Features
 Resource Profiling: Analyze CPU, RAM, and ledger footprint consumption, with CLI export to JSON and CSV
@@ -30,10 +30,10 @@ Contract Simulation: Test contract functions with various inputs
 Fee Market Analysis: Real-time fee predictions and market conditions
 Build & Run
 # Build the binary
-cargo build -p skymoonscope-core
+cargo build -p matty-b-core
 
 # Run the server (RUST_LOG=info is required to see API logs)
-RUST_LOG=info cargo run -p skymoonscope-core
+RUST_LOG=info cargo run -p matty-b-core
 The server listens on http://localhost:8080 by default.
 
 # Profile a contract and export to JSON or CSV via CLI
@@ -69,7 +69,7 @@ soroban contract invoke \
   --proof_flags '[true]'
 Run Merkle Tree tests:
 
-cargo test -p skymoonscope-core merkle_tree
+cargo test -p matty-b-core merkle_tree
 See core/MERKLE_TREE_README.md for full API reference, proof generation examples, and the complete relayer pipeline.
 
 🌐 Web Dashboard (/web)
@@ -132,6 +132,6 @@ These checks run automatically on every push and pull request via the CI pipelin
 Contributions are welcome! Please read our Contributing Guide to learn about our development process, coding standards, and how to submit a pull request.
 
 🧪 Live Analysis
-SkyMoonScope now supports live simulation via the web dashboard. Connect your wallet, select a function, and get your Contract Nutrition Label instantly.
+MattyB now supports live simulation via the web dashboard. Connect your wallet, select a function, and get your Contract Nutrition Label instantly.
 
-Built with ❤️ by SkyMoonScope. Powered by the Soroban ecosystem.
+Built with ❤️ by MattyB. Powered by the Soroban ecosystem.

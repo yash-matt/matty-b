@@ -22,7 +22,7 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
   } else {
-    root.SkyMoonScopeSorobanMeta = api;
+    root.MattyBSorobanMeta = api;
   }
 })(typeof self !== 'undefined' ? self : globalThis, function () {
   'use strict';

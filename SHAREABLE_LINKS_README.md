@@ -24,7 +24,7 @@ Users can now:
 
 ### Viewing a Shared Result
 
-Visit the share URL: `https://skymoonscope.app/share/{shareId}`
+Visit the share URL: `https://matty-b.app/share/{shareId}`
 
 The shared result displays:
 - Full profiling data (read-only)
@@ -58,7 +58,7 @@ Response:
 ```json
 {
   "share_id": "abc123xyz789",
-  "share_url": "https://skymoonscope.app/share/abc123xyz789",
+  "share_url": "https://matty-b.app/share/abc123xyz789",
   "expires_at": "2026-11-17T23:07:06.899Z"
 }
 ```

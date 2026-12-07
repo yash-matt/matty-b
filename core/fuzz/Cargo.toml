@@ -1,5 +1,5 @@
 [package]
-name = "sky-moon-scope-merkle-fuzz"
+name = "matty-b-merkle-fuzz"
 version = "0.0.1"
 edition = "2021"
 publish = false
@@ -11,7 +11,7 @@ cargo-fuzz = true
 libfuzzer-sys = "0.4"
 base64 = "0.22"
 
-[dependencies.sky-moon-scope-core]
+[dependencies.matty-b-core]
 path = ".."
 
 # Disable all default features of the parent crate that require network / DB

@@ -14,13 +14,13 @@
  * preference and is migrated to the active network's profile on first load.
  */
 
-const SETTINGS_STORAGE_KEY = 'sky-moon-scope-user-settings';
+const SETTINGS_STORAGE_KEY = 'matty-b-user-settings';
 
 /**
  * Key under which a map of { [networkId]: { rpcUrl, indexerUrl } } lives.
  * Stored separately from the legacy key so old code keeps working unchanged.
  */
-const NETWORK_PROFILES_KEY = 'sky-moon-scope-network-profiles';
+const NETWORK_PROFILES_KEY = 'matty-b-network-profiles';
 
 /**
  * All supported NetworkIds.  Matches the union type in NetworkContext.tsx.

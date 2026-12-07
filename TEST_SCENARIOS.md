@@ -5,7 +5,7 @@ This document describes how to manually test the lagged event functionality.
 ## Prerequisites
 
 - Rust toolchain installed
-- Ability to run the server (`cargo run -p sky-moon-scope-core`)
+- Ability to run the server (`cargo run -p matty-b-core`)
 - A WebSocket client (e.g., websocat, or custom client)
 - A gRPC client (e.g., grpcurl)
 
@@ -141,7 +141,7 @@ In the current implementation, gRPC streams close after the first lagged event. 
 #!/bin/bash
 
 # Start server
-cargo run -p sky-moon-scope-core &
+cargo run -p matty-b-core &
 SERVER_PID=$!
 sleep 2
 
@@ -243,7 +243,7 @@ After deployment, monitor these metrics:
 
 ```bash
 # Kill any lingering server processes
-pkill -f "cargo run.*sky-moon-scope-core"
+pkill -f "cargo run.*matty-b-core"
 
 # Check for open ports
 lsof -i :3000 :50051

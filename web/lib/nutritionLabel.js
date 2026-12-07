@@ -170,7 +170,7 @@ function sanitizeResources(resources) {
 async function exportPdf(metrics, options) {
   const { buildPdfBytes, downloadPdf } = require('./pdfExport');
   const bytes = buildPdfBytes(metrics, options);
-  const filename = `sky-moon-scope-nutrition-${options?.functionName || 'transaction'}-${Date.now()}.pdf`;
+  const filename = `matty-b-nutrition-${options?.functionName || 'transaction'}-${Date.now()}.pdf`;
   downloadPdf(bytes, filename);
 }
 

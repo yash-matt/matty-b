@@ -8,7 +8,7 @@
 
 ## Files Modified
 
-### 1. `/workspaces/skymoonscope/core/src/ws.rs`
+### 1. `/workspaces/matty-b/core/src/ws.rs`
 
 **Changes**:
 - Added `LaggedPayload` struct (line ~103)
@@ -19,7 +19,7 @@
 
 **Impact**: WebSocket clients now receive explicit notification when events are dropped, with dropped count.
 
-### 2. `/workspaces/skymoonscope/core/src/grpc.rs`
+### 2. `/workspaces/matty-b/core/src/grpc.rs`
 
 **Changes**:
 - Added `translate_lagged_event()` function (lines ~365-376)
@@ -80,9 +80,9 @@ All changes include unit tests:
 ## Documentation
 
 Added comprehensive documentation:
-- `/workspaces/skymoonscope/LAGGED_EVENT_FIX.md` — Detailed change explanation
-- `/workspaces/skymoonscope/IMPLEMENTATION_CHECKLIST.md` — Verification checklist
-- `/workspaces/skymoonscope/CHANGES_SUMMARY.md` — This file
+- `/workspaces/matty-b/LAGGED_EVENT_FIX.md` — Detailed change explanation
+- `/workspaces/matty-b/IMPLEMENTATION_CHECKLIST.md` — Verification checklist
+- `/workspaces/matty-b/CHANGES_SUMMARY.md` — This file
 
 ## Deployment Notes
 

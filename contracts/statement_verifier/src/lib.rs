@@ -48,7 +48,7 @@ mod test;
 
 /// Protocol-wide domain separator. Prevents a challenge produced here from
 /// ever colliding with a challenge produced for another purpose on-chain.
-pub const DOMAIN: &[u8] = b"skymoonscope-zk";
+pub const DOMAIN: &[u8] = b"matty-b-zk";
 
 /// Label identifying the statement-proof transcript.
 pub const LABEL: &[u8] = b"statement-proof-v1";

@@ -258,7 +258,7 @@ fn default_gossip_interval_secs() -> u64 {
 }
 
 fn default_database_url() -> String {
-    "sqlite://sky-moon-scope.db".to_string()
+    "sqlite://matty-b.db".to_string()
 }
 
 fn default_inbound_webhook_secret() -> String {
@@ -387,7 +387,7 @@ fn load_config() -> Result<AppConfig, ConfigError> {
         .set_default("gossip_interval_secs", 30)?
         .set_default("simulation_timeout_secs", 30)?
         .set_default("simulation_mode", "failover")?
-        .set_default("database_url", "sqlite://sky-moon-scope.db")?
+        .set_default("database_url", "sqlite://matty-b.db")?
         .set_default("inbound_webhook_secret", "")?
         .set_default(
             "webhook_timestamp_tolerance_secs",
@@ -1342,11 +1342,11 @@ async fn analyze(
 
     let mut headers = HeaderMap::new();
     headers.insert(
-        HeaderName::from_static("x-sky-moon-scope-cache"),
+        HeaderName::from_static("x-matty-b-cache"),
         HeaderValue::from_static(cache_status),
     );
     headers.insert(
-        HeaderName::from_static("x-sky-moon-scope-latency-ms"),
+        HeaderName::from_static("x-matty-b-latency-ms"),
         HeaderValue::from_str(&latency_ms.to_string())
             .unwrap_or_else(|_| HeaderValue::from_static("0")),
     );
@@ -2347,7 +2347,7 @@ async fn main() {
     tracing::info!("Cache config: using in-memory (moka) MVP; Redis URL reserved for future migration");
     if config.inbound_webhook_secret.is_empty() {
         tracing::warn!(
-            "Inbound webhook secret is not configured; set INBOUND_WEBHOOK_SECRET or SKY_MOON_SCOPE_INBOUND_WEBHOOK_SECRET"
+            "Inbound webhook secret is not configured; set INBOUND_WEBHOOK_SECRET or MATTY_B_INBOUND_WEBHOOK_SECRET"
         );
     }
 
@@ -2371,9 +2371,9 @@ async fn main() {
         }
 
         if let Some(path) = wasm_path {
-            let db_path = env::var("SKY_MOON_SCOPE_DB_PATH")
-                .unwrap_or_else(|_| "sky_moon_scope_metrics.db".to_string());
-            let webhook_url = env::var("SKY_MOON_SCOPE_ALERT_WEBHOOK_URL").ok();
+            let db_path = env::var("MATTY_B_DB_PATH")
+                .unwrap_or_else(|_| "matty_b_metrics.db".to_string());
+            let webhook_url = env::var("MATTY_B_ALERT_WEBHOOK_URL").ok();
             let simulation_service =
                 SimulationService::new_with_limit(db_path, webhook_url, config.max_concurrent_simulations_per_key)
                     .await
@@ -2393,7 +2393,7 @@ async fn main() {
     // ── CLI: merkle subcommand ──────────────────────────────────────────
     if args.len() > 1 && args[1] == "merkle" {
         if args.len() < 3 {
-            eprintln!("Usage: sky-moon-scope-core merkle <build|build-file|proof|visualize|visualize-file> <args>");
+            eprintln!("Usage: matty-b-core merkle <build|build-file|proof|visualize|visualize-file> <args>");
             eprintln!("Commands:");
             eprintln!("  build <leaf1> <leaf2> ...              Build a Merkle tree and print the root hash");
             eprintln!("  build-file <file>                      Build a Merkle tree from a newline-delimited leaf file");
@@ -2407,7 +2407,7 @@ async fn main() {
         match command.as_str() {
             "build" => {
                 if args.len() < 4 {
-                    eprintln!("Usage: sky-moon-scope-core merkle build <leaf1> <leaf2> ...");
+                    eprintln!("Usage: matty-b-core merkle build <leaf1> <leaf2> ...");
                     std::process::exit(1);
                 }
                 let leaves: Vec<Vec<u8>> = args[3..]
@@ -2425,7 +2425,7 @@ async fn main() {
             }
             "build-file" => {
                 if args.len() < 4 {
-                    eprintln!("Usage: sky-moon-scope-core merkle build-file <file>");
+                    eprintln!("Usage: matty-b-core merkle build-file <file>");
                     eprintln!("  Each non-empty line in <file> is treated as a leaf value.");
                     std::process::exit(1);
                 }
@@ -2454,7 +2454,7 @@ async fn main() {
             "proof" => {
                 if args.len() < 5 {
                     eprintln!(
-                        "Usage: sky-moon-scope-core merkle proof <leaf_index> <leaf1> <leaf2> ..."
+                        "Usage: matty-b-core merkle proof <leaf_index> <leaf1> <leaf2> ..."
                     );
                     std::process::exit(1);
                 }
@@ -2491,7 +2491,7 @@ async fn main() {
             }
             "visualize" | "ascii" | "tree" => {
                 if args.len() < 4 {
-                    eprintln!("Usage: sky-moon-scope-core merkle visualize <leaf1> <leaf2> ...");
+                    eprintln!("Usage: matty-b-core merkle visualize <leaf1> <leaf2> ...");
                     std::process::exit(1);
                 }
                 let leaves: Vec<Vec<u8>> = args[3..]
@@ -2509,7 +2509,7 @@ async fn main() {
             }
             "visualize-file" => {
                 if args.len() < 4 {
-                    eprintln!("Usage: sky-moon-scope-core merkle visualize-file <file>");
+                    eprintln!("Usage: matty-b-core merkle visualize-file <file>");
                     eprintln!("  Each non-empty line in <file> is treated as a leaf value.");
                     std::process::exit(1);
                 }
@@ -2548,7 +2548,7 @@ async fn main() {
     // ── CLI: visualize-merkle shortcut ──────────────────────────────────
     if args.len() > 1 && (args[1] == "visualize-merkle" || args[1] == "merkle-ascii") {
         if args.len() < 3 {
-            eprintln!("Usage: sky-moon-scope-core visualize-merkle <leaf1> <leaf2> ...");
+            eprintln!("Usage: matty-b-core visualize-merkle <leaf1> <leaf2> ...");
             std::process::exit(1);
         }
         let leaves: Vec<Vec<u8>> = args[2..]
@@ -2572,7 +2572,7 @@ async fn main() {
     // ── CLI: compare subcommand ──────────────────────────────────────────
     if args.len() > 1 && args[1] == "compare" {
         if args.len() < 4 {
-            eprintln!("Usage: sky-moon-scope-core compare <current.wasm> <base.wasm>");
+            eprintln!("Usage: matty-b-core compare <current.wasm> <base.wasm>");
             eprintln!("\nCompare two WASM contract versions and detect resource regressions.");
             eprintln!("\nArguments:");
             eprintln!("  <current.wasm>  Path to the new (current) version WASM file");
@@ -2621,7 +2621,7 @@ async fn main() {
     if args.len() > 1 && args[1] == "export" {
         if args.len() < 6 {
             eprintln!(
-                "Usage: sky-moon-scope-core export <contract_id> <function> <args_json> <output_file>"
+                "Usage: matty-b-core export <contract_id> <function> <args_json> <output_file>"
             );
             eprintln!("\nSimulate a transaction and export the touched state to a JSON file.");
             std::process::exit(1);
@@ -2667,7 +2667,7 @@ async fn main() {
     // ── CLI: restore subcommand ──────────────────────────────────────────
     if args.len() > 1 && args[1] == "restore" {
         if args.len() < 6 {
-            eprintln!("Usage: sky-moon-scope-core restore <snapshot_file> <contract_id> <function> <args_json>");
+            eprintln!("Usage: matty-b-core restore <snapshot_file> <contract_id> <function> <args_json>");
             eprintln!("\nRestore state from a JSON file and run a simulation.");
             std::process::exit(1);
         }
@@ -2741,7 +2741,7 @@ async fn main() {
             (Some(s), Some(e)) if s <= e => (s, e),
             _ => {
                 eprintln!(
-                    "Usage: sky-moon-scope-cli reindex --start-ledger <N> --end-ledger <M>"
+                    "Usage: matty-b-cli reindex --start-ledger <N> --end-ledger <M>"
                 );
                 eprintln!("\nRe-fetch and re-process ledger fee data for the given ledger range.");
                 eprintln!("\nArguments:");
@@ -3026,7 +3026,7 @@ async fn main() {
             .expect("Failed to create Redis client for leader lock");
         let leader_lock = Arc::new(leader_lock::RedisLeaderLock::new(
             leader_redis_client,
-            "sky-moon-scope:leader:fee_collector",
+            "matty-b:leader:fee_collector",
             std::time::Duration::from_secs(config.fee_collection_interval_secs.max(1) * 3),
         ));
         // Issue #506: expose the leader lock so the health endpoint can report
@@ -3096,7 +3096,7 @@ async fn main() {
     }
 
     // ── Persistent Cache Setup (L2) ─────────────────────────────────────
-    let sled_db = sled::open("sky_moon_scope_cache").expect("Failed to open sled database");
+    let sled_db = sled::open("matty_b_cache").expect("Failed to open sled database");
     let simulation_cache =
         SimulationCache::new_with_max_cache_size_mb(&sled_db, config.max_cache_size_mb);
     let contract_cache = Arc::new(ContractCache::new(
@@ -3198,7 +3198,7 @@ async fn main() {
         .route(
             "/",
             get(|| async {
-                "Hello from Sky Moon Scope! Usage: cargo run -p sky-moon-scope-core -- benchmark"
+                "Hello from Sky Moon Scope! Usage: cargo run -p matty-b-core -- benchmark"
             }),
         )
         .route("/health", get(health_check))

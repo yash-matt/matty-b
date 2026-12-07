@@ -15,7 +15,7 @@
 //! # Example
 //!
 //! ```
-//! use sky_moon_scope_core::soroban_meta_decoder::SorobanMetaDecoder;
+//! use matty_b_core::soroban_meta_decoder::SorobanMetaDecoder;
 //!
 //! let wasm: &[u8] = &[0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00];
 //! let decoded = SorobanMetaDecoder::decode(wasm);

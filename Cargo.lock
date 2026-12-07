@@ -1748,7 +1748,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "sky-moon-scope-batch-transfer-contract"
+name = "matty-b-batch-transfer-contract"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
@@ -1756,28 +1756,28 @@ dependencies = [
 ]
 
 [[package]]
-name = "sky-moon-scope-cdp-contract"
+name = "matty-b-cdp-contract"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
 ]
 
 [[package]]
-name = "sky-moon-scope-concentrated-amm"
+name = "matty-b-concentrated-amm"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
 ]
 
 [[package]]
-name = "sky-moon-scope-error-codes"
+name = "matty-b-error-codes"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
 ]
 
 [[package]]
-name = "sky-moon-scope-governance-contract"
+name = "matty-b-governance-contract"
 version = "0.1.0"
 dependencies = [
  "emergency_guard",
@@ -1785,10 +1785,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "sky-moon-scope-math"
+name = "matty-b-math"
 version = "0.1.0"
 dependencies = [
- "sky-moon-scope-error-codes",
+ "matty-b-error-codes",
  "soroban-sdk",
 ]
 
@@ -2010,8 +2010,8 @@ name = "soroban-staking-rewards"
 version = "0.1.0"
 dependencies = [
  "emergency_guard",
- "sky-moon-scope-error-codes",
- "sky-moon-scope-math",
+ "matty-b-error-codes",
+ "matty-b-math",
  "soroban-sdk",
 ]
 

@@ -49,7 +49,7 @@ Implemented network-aware cache key generation that includes the network passphr
 4. Cache lookup is performed - if hit, return cached SimulationResult
 5. On miss, simulation engine is invoked to run the full simulation
 6. Result is stored in cache with the network-aware key
-7. Response includes cache status header (`x-sky-moon-scope-cache: HIT` or `MISS`)
+7. Response includes cache status header (`x-matty-b-cache: HIT` or `MISS`)
 
 ### 4. Test Suite (`/core/src/cache/mod.rs`)
 
@@ -138,11 +138,11 @@ curl -X POST http://localhost:8080/analyze \
   }'
 
 # Response header should show:
-# x-sky-moon-scope-cache: MISS (first request)
-# x-sky-moon-scope-cache: HIT (second request with same params)
+# x-matty-b-cache: MISS (first request)
+# x-matty-b-cache: HIT (second request with same params)
 
 # With different network config, same request produces:
-# x-sky-moon-scope-cache: MISS (different network = different cache key)
+# x-matty-b-cache: MISS (different network = different cache key)
 ```
 
 ## Verification Checklist
@@ -184,7 +184,7 @@ curl -X POST http://localhost:8080/analyze \
 - Network passphrase is stored in AppState from configuration
 - Cache key generation is deterministic and thread-safe
 - The disk cache (sled) backend already supports the implementation
-- Response headers (`x-sky-moon-scope-cache`) already integrated in existing code
+- Response headers (`x-matty-b-cache`) already integrated in existing code
 
 ## Related Issues
 

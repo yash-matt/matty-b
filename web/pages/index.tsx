@@ -63,7 +63,7 @@ function HomeContent() {
           <header className="sticky top-0 z-[100] flex flex-col gap-4 border-b border-[#30363d] bg-[#1a1f26] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:pl-[140px] lg:pr-[125px]">
             <div className="max-w-[1200px]">
               <h1 style={{ margin: '0 0 12px 0', fontSize: '28px', fontWeight: '700', color: '#00d9ff', letterSpacing: '0.5px' }}>
-                SkyMoonScope
+                MattyB
               </h1>
               <p style={{ margin: '0', color: '#8b949e', fontSize: '14px' }}>
                 Explore and test Soroban smart contracts with precision

@@ -105,7 +105,7 @@ Internal server error
 grep "Handler panic caught" /var/log/app.log
 
 # Expected output:
-# timestamp=... level=ERROR message="Handler panic caught: Test panic for middleware verification" panic_message="Test panic for middleware verification" backtrace="..." target=sky_moon_scope_core::error_middleware
+# timestamp=... level=ERROR message="Handler panic caught: Test panic for middleware verification" panic_message="Test panic for middleware verification" backtrace="..." target=matty_b_core::error_middleware
 ```
 
 #### Test 4: Verify SysAlarm Emitted
@@ -239,7 +239,7 @@ ab -n 10000 -c 100 http://localhost:3000/health
 
 ```bash
 # Monitor memory during sustained load
-top -p $(pgrep -f "sky-moon-scope")
+top -p $(pgrep -f "matty-b")
 
 # Should remain stable (no memory leak)
 # Each task adds minimal overhead (~1KB)
@@ -300,8 +300,8 @@ curl -v http://localhost:3000/bad-input    # Should return 400
   "message": "Handler panic caught: attempt to divide by zero",
   "panic_message": "attempt to divide by zero",
   "backtrace": "#0  0x0000555555555555 in panicking ...",
-  "target": "sky_moon_scope_core::error_middleware",
-  "module_path": "sky_moon_scope_core::error_middleware"
+  "target": "matty_b_core::error_middleware",
+  "module_path": "matty_b_core::error_middleware"
 }
 ```
 

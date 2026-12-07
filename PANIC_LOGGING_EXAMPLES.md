@@ -35,7 +35,7 @@ pub async fn process_transaction(
   "message": "Handler panic caught: attempt to divide by zero",
   "panic_message": "attempt to divide by zero",
   "backtrace": "#0  ... core::panic at library/core/src/panicking.rs:133\n#1  ...",
-  "target": "sky_moon_scope_core::error_middleware",
+  "target": "matty_b_core::error_middleware",
   "span": { "name": "request" }
 }
 ```
@@ -111,7 +111,7 @@ panic_message: "index out of bounds" - 12 occurrences
 
 2. **Review backtrace for most frequent panic**:
 ```
-#0 0x0000555555555555 in sky_moon_scope_core::handlers::process_data at core/src/handlers.rs:127
+#0 0x0000555555555555 in matty_b_core::handlers::process_data at core/src/handlers.rs:127
 #1 0x0000555555555556 in tokio::runtime::task::harness::Harness::poll at /path/to/tokio/...
 ```
 
@@ -318,7 +318,7 @@ curl http://localhost:3000/test-panic
 
 **Structured Log Output**:
 ```
-ERROR sky_moon_scope_core::error_middleware: Handler panic caught: This is a test panic for logging verification
+ERROR matty_b_core::error_middleware: Handler panic caught: This is a test panic for logging verification
 panic_message="This is a test panic for logging verification"
 backtrace="#0  0x0000555555555555 in panicking ...
 ```

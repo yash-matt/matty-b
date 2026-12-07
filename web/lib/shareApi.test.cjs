@@ -50,7 +50,7 @@ describe('Share Button Component', () => {
   });
 
   it('copies share URL to clipboard', async () => {
-    const shareUrl = 'https://skymoonscope.app/share/abc123xyz789';
+    const shareUrl = 'https://matty-b.app/share/abc123xyz789';
     const mockClipboard = {
       writeText: vi.fn().mockResolvedValue(undefined),
     };
@@ -62,11 +62,11 @@ describe('Share Button Component', () => {
   });
 
   it('generates valid share URL format', () => {
-    const baseUrl = 'https://skymoonscope.app';
+    const baseUrl = 'https://matty-b.app';
     const shareId = 'abc123xyz789';
     const shareUrl = `${baseUrl}/share/${shareId}`;
 
-    expect(shareUrl).toBe('https://skymoonscope.app/share/abc123xyz789');
+    expect(shareUrl).toBe('https://matty-b.app/share/abc123xyz789');
     expect(shareUrl).toMatch(/^https:\/\/.*\/share\/[a-zA-Z0-9]{12,16}$/);
   });
 
@@ -85,7 +85,7 @@ describe('Share Button Component', () => {
 
   it('calls onShareSuccess callback', () => {
     const onShareSuccess = vi.fn();
-    const shareUrl = 'https://skymoonscope.app/share/abc123xyz789';
+    const shareUrl = 'https://matty-b.app/share/abc123xyz789';
 
     onShareSuccess(shareUrl);
 

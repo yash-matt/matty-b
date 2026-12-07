@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The fuzz test in `skymoonscope/contracts/liquidity_pool/src/fuzz_test.rs` calls pool operations
+The fuzz test in `matty-b/contracts/liquidity_pool/src/fuzz_test.rs` calls pool operations
 (`deposit`, `swap`, `withdraw`) with random inputs but only asserts that they do not panic and,
 for the swap case, that the constant-product K does not decrease. It never verifies the broader
 pool invariants after each operation: that reserve balances remain non-negative, that the total

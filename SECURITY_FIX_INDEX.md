@@ -276,7 +276,7 @@ See "Deployment Checklist" in `VERIFICATION_CHECKLIST.md`.
 
 ### Implementation
 ```
-/workspaces/skymoonscope/core/src/shares.rs
+/workspaces/matty-b/core/src/shares.rs
   - Removed: RateLimitEntry struct (30 lines)
   - Removed: rate_cache field
   - Added: redis_client field
@@ -289,7 +289,7 @@ See "Deployment Checklist" in `VERIFICATION_CHECKLIST.md`.
 
 ### Documentation
 ```
-/workspaces/skymoonscope/
+/workspaces/matty-b/
   ├── SECURITY_FIX_RATE_LIMITING.md         (200 lines, core analysis)
   ├── IMPLEMENTATION_SUMMARY.md              (150 lines, code changes)
   ├── BEFORE_AFTER_COMPARISON.md            (250 lines, visual comparison)

@@ -156,7 +156,7 @@ Panic events appear in structured logs with:
   "message": "Handler panic caught: attempt to divide by zero",
   "panic_message": "attempt to divide by zero",
   "backtrace": "[... full stack trace ...]",
-  "target": "sky_moon_scope_core::error_middleware"
+  "target": "matty_b_core::error_middleware"
 }
 ```
 
